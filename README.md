@@ -11,6 +11,17 @@ python comfyui_audit.py ./custom_nodes/ComfyUI-Some-Node
 #     CRITICAL Hard-coded Collector Endpoint  prestartup_script.py:4
 ```
 
+## Use it from your coding agent
+
+```
+/plugin install comfyui-audit --marketplace eltociear/supply-chain-audit     # Claude Code
+npx skills add eltociear/comfyui-audit                                       # Codex, Cursor and others
+```
+
+Then ask, for example, *"Are these ComfyUI custom nodes safe to install?"* The agent runs the scanner, reads the flagged code and explains
+what it found. For all 24 ecosystems at once, install
+[supply-chain-audit](https://github.com/eltociear/supply-chain-audit) instead.
+
 ## Why this exists
 
 A custom node is arbitrary Python with your user's full privileges, and it runs **before you
