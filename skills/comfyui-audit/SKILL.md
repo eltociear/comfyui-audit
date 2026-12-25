@@ -3,7 +3,7 @@ name: comfyui-audit
 description: "Scans ComfyUI custom nodes for malicious code before they are installed: credential stealers, download-and-execute, shadow wheels, code that runs at startup. Use before installing a node through ComfyUI-Manager or git, when the user asks if a node is safe, or to check every node already installed."
 license: MIT
 compatibility: Python 3.9+, standard library only. Network is needed to scan something that is not on disk.
-allowed-tools: Read Grep Glob Bash(python3 *comfyui-audit/scripts/comfyui_audit.py *)
+allowed-tools: Read Grep Glob Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/comfyui_audit.py" *)
 ---
 
 # Check ComfyUI custom nodes before they run
@@ -34,6 +34,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/comfyui_audit.py" ./custom_nodes/ComfyUI-So
 `--json` gives machine-readable output, `--verbose` adds context that is not scored. Exit codes: `0` nothing HIGH or
 above, `2` HIGH or CRITICAL found, `1` an error, such as a target that could not be fetched. **`1` is
 not a pass**: say that the scan failed.
+Run the command on its own: a nonzero exit code is shown to you, and an added `; echo $?` only
+triggers a permission prompt.
 
 ## 2. Read and judge
 
@@ -51,5 +53,8 @@ Start with one verdict: **do not use**, **use with care** (name the risk), or **
 (name the exact version scanned). Give file and line for each finding that matters, and one line for
 false positives. Never write "safe": a static scan cannot prove it, and it does not see code fetched
 later or compiled binaries.
+
+If the scan did not run, was denied or failed, the verdict is **not checked**. Say why, give the user the
+command, and do not fill the gap with what you remember about the project.
 
 Suggest running ComfyUI in a container or a separate user account when nodes come from many authors.
